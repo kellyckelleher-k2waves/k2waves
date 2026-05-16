@@ -969,75 +969,127 @@ section.hero {
 }
 
 
-/* K2 Neural Graphic Overlay */
-.k2-neural-container {
+/* Neural Ad System Visual */
+.neural-ad-system {
     position: relative;
     width: 100%;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
-    background: #000;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
 }
 
-.k2-neural-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-    opacity: 0.9;
-    transition: opacity 0.5s ease;
-}
-
-.k2-neural-container:hover img {
-    opacity: 1;
-}
-
-/* Neural Sparkle Overlay */
-.neural-overlay {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 5;
-}
-
-.neural-node {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: var(--color-accent);
+.ad-hub {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: var(--color-bg-surface);
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
-    box-shadow: 0 0 15px var(--color-accent);
-    animation: nodePulse 3s infinite ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    box-shadow: 0 0 50px rgba(79, 195, 247, 0.4);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: #fff;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
-@keyframes nodePulse {
-    0%, 100% { transform: scale(1); opacity: 0.5; box-shadow: 0 0 10px var(--color-accent); }
-    50% { transform: scale(1.5); opacity: 1; box-shadow: 0 0 20px var(--color-accent); }
-}
-
-/* Positioning sparkle nodes over the intersections in your graphic */
-.node-1 { top: 35%; left: 51%; }
-.node-2 { top: 41%; left: 61%; }
-.node-3 { top: 50%; left: 49%; }
-.node-4 { top: 68%; left: 52%; }
-.node-5 { top: 82%; left: 60%; }
-
-.glow-path {
+.ad-platform-card {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0; left: 0;
-    filter: drop-shadow(0 0 5px var(--color-accent));
-    opacity: 0.4;
-    animation: pathFade 5s infinite alternate;
+    width: 180px;
+    padding: 16px;
+    background: rgba(13, 59, 85, 0.4);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    z-index: 5;
+    transition: all 0.4s ease;
 }
 
-@keyframes pathFade {
-    from { opacity: 0.2; }
-    to { opacity: 0.6; }
+.ad-platform-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-5px) translateZ(20px);
+}
+
+.platform-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 12px;
+}
+
+.ad-mock-content {
+    width: 100%;
+    height: 60px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.ad-mock-content::after {
+    content: 'Shop Now';
+    position: absolute;
+    bottom: 8px; right: 8px;
+    padding: 4px 8px;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 8px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Positioning cards in 3D space */
+.card-meta { top: 10%; left: 0; transform: rotateY(15deg); }
+.card-tiktok { bottom: 10%; left: 5%; transform: rotateY(10deg); }
+.card-google { top: 5%; right: 2%; transform: rotateY(-15deg); }
+.card-ai { bottom: 15%; right: 0; transform: rotateY(-10deg); }
+
+.neural-connections-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.connection-line {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+    opacity: 0.2;
+}
+
+.connection-line.active {
+    stroke-dasharray: 5 10;
+    animation: flowPulse 20s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes flowPulse {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
 }
 
 @media (max-width: 992px) {
-    .k2-neural-container {
+    .neural-ad-system {
+        height: 500px;
+        transform: scale(0.85);
         margin-bottom: 48px;
     }
 }
