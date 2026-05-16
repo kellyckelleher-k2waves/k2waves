@@ -685,29 +685,43 @@ section.hero {
     }
 }
 
-/* Blueprint Grid Texture */
-.bg-blueprint {
+/* Surface Sparkle Texture */
+.bg-surface {
     position: relative;
+    overflow: hidden;
 }
 
-.bg-blueprint::before {
+.bg-surface::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: surfacePulse 12s infinite ease-in-out;
     pointer-events: none;
     z-index: 0;
 }
 
-.bg-blueprint .container {
-    position: relative;
-    z-index: 1;
+.bg-surface::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-size: 300px 300px;
+    background-position: 150px 75px;
+    animation: surfaceSpark 8s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes surfacePulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes surfaceSpark {
+    0%, 45%, 55%, 100% { opacity: 0; }
+    50% { opacity: 1; }
 }
 
 /* Process Split Layout */
