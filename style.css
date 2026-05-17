@@ -713,7 +713,7 @@ section.hero {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
     background-size: 80px 80px;
     animation: surfacePulse 12s infinite ease-in-out;
     pointer-events: none;
@@ -724,7 +724,7 @@ section.hero {
     content: '';
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
     background-size: 300px 300px;
     background-position: 150px 75px;
     animation: surfaceSpark 8s infinite ease-in-out;
@@ -781,7 +781,7 @@ section.hero {
     font-family: var(--font-heading);
     font-size: 20px;
     margin-bottom: 12px;
-    color: #2a4d69;
+    color: var(--color-accent);
     position: relative;
     z-index: 1;
 }
