@@ -420,6 +420,24 @@ section.hero {
     line-height: 1.6;
 }
 
+.light-card {
+    background: #ffffff;
+    border-color: rgba(0,0,0,0.1);
+}
+
+.light-card h3 {
+    color: var(--color-bg-base);
+}
+
+.light-card p {
+    color: #444444;
+}
+
+.light-card:hover {
+    background: #ffffff;
+    border-color: var(--color-accent);
+}
+
 /* Process */
 .process-grid {
     display: grid;
