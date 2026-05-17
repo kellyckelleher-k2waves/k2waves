@@ -1095,7 +1095,7 @@ section.hero {
 
 .connection-line.active {
     stroke-dasharray: 5 10;
-    animation: flowPulse 20s linear infinite;
+    animation: flowPulse 5s linear infinite;
     opacity: 0.5;
 }
 
