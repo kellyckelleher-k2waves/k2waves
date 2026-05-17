@@ -781,7 +781,7 @@ section.hero {
     font-family: var(--font-heading);
     font-size: 20px;
     margin-bottom: 12px;
-    color: var(--color-accent);
+    color: #4a9cc2;
     position: relative;
     z-index: 1;
 }
